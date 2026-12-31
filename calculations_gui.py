@@ -26,6 +26,8 @@ def calculate_circle_area(radius):
 
 def calculate_bmi(weight, height):
     """Calculate Body Mass Index (BMI)."""
+    if not all(math.isfinite(value) and value > 0 for value in (weight, height)):
+        raise ValueError("Weight and height must be positive finite numbers.")
     return weight / (height ** 2)
 
 def calculate_simple_interest(principal, rate, time):
